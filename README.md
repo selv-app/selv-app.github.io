@@ -1,12 +1,13 @@
 # Selv website
 
-The landing page and privacy policy for Selv, the evening reflection app. Plain HTML and CSS: no build step, no JavaScript, no web fonts and no trackers. It follows the app's Automatic theme, Dusk in dark mode and Dawn in light mode.
+The landing page and privacy policy for Selv, the evening reflection app. Plain HTML and CSS, plus a small script (`demo.js`) that types out the example notes. No build step, no web fonts and no trackers. It uses a light lavender palette in every color mode.
 
 | File | What |
 |---|---|
 | `index.html` | Landing page |
 | `privacy.html` | Privacy policy (use its URL for the App Store and Google Play listings) |
 | `styles.css` | Shared styles |
+| `demo.js` | Types the hero example notes; skipped when the visitor prefers reduced motion |
 | `icon.svg`, `apple-touch-icon.png` | Placeholder logo, copied from the app repo's `assets/brand` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

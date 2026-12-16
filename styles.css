@@ -1,37 +1,21 @@
-/* Selv landing page. Dusk in dark mode, Dawn in light mode, like the app's Automatic theme. */
+/* Selv landing page: a light lavender, minimal look in every color mode. */
 
 :root {
-  color-scheme: dark light;
-  --bg: #1e1b3a;
-  --surface: #2a2650;
-  --text: #f4eef8;
-  --muted: #b7aecf;
-  --accent: #f2a97e;
-  --link: #f2a97e;
-  --button: #f2a97e;
-  --on-button: #1e1b3a;
-  --good: #f2c49b;
-  --line: rgb(244 238 248 / 0.1);
-  --glow: rgb(242 169 126 / 0.16);
+  color-scheme: light;
+  --bg: #f5f2fb;
+  --surface: #ffffff;
+  --text: #2e2a40;
+  --muted: #6b6485;
+  --accent: #9a8bd0;
+  --link: #6a5aa8;
+  --button: #6a5aa8;
+  --on-button: #ffffff;
+  --good: #f0c3a0;
+  --line: rgb(46 42 64 / 0.08);
+  --glow: rgb(154 139 208 / 0.14);
   --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fbf6f1;
-    --surface: #ffffff;
-    --text: #2b2440;
-    --muted: #6e6485;
-    --accent: #c9725a;
-    --link: #a9573f;
-    --button: #a9573f;
-    --on-button: #ffffff;
-    --good: #edb27f;
-    --line: rgb(43 36 64 / 0.1);
-    --glow: rgb(201 114 90 / 0.14);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -84,7 +68,7 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
 /* Example note */
 
 .demo { margin: 0; display: grid; gap: 0.75rem; max-width: 26rem; justify-self: center; width: 100%; }
-.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.08); }
+.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(106 90 168 / 0.07); }
 .typed { margin: 0 0 1rem; font-size: 1rem; }
 .input-row { display: flex; align-items: center; justify-content: space-between; }
 .mic {
@@ -174,3 +158,20 @@ pre .prompt { color: var(--muted); user-select: none; }
 .doc p, .doc li { text-wrap: pretty; }
 .doc .updated { color: var(--muted); margin-top: -0.5rem; }
 .doc .summary { background: var(--surface); border-radius: 1rem; padding: 1.1rem 1.3rem; }
+
+/* Hero typing demo (demo.js) */
+
+.typed { min-height: 4.8em; }
+.demo.is-typing .typed::after {
+  content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px;
+  vertical-align: -0.2em; background: var(--link); animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.button { transition: transform 0.15s ease, filter 0.15s ease; }
+.button.is-pressed { transform: scale(0.94); filter: brightness(1.1); }
+.note .mood, .note li { transition: opacity 0.45s ease, transform 0.45s ease; }
+.note.is-waiting .mood, .note.is-waiting li { opacity: 0; transform: translateY(4px); transition-duration: 0.25s; }
+.note li:nth-child(2) { transition-delay: 0.08s; }
+.note.is-waiting li { transition-delay: 0s; }
+.mood[data-mood="great"]::before { background: #eba987; }
+.mood[data-mood="okay"]::before { background: #cbc1ea; }
