@@ -20,13 +20,13 @@
 
   <main class="wrap doc">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 16, 2026</p>
+    <p class="updated">Last updated December 17, 2026</p>
 
     <p class="summary">Selv keeps your notes on your phone. If you turn on sync, notes are encrypted on your device with a key only you hold, so the server can't read them. Selv has no ads, analytics or trackers.</p>
 
     <h2>What stays on your device</h2>
     <p>Your notes, moods and settings are stored in a database inside the app on your phone. Selv doesn't send them anywhere unless you turn on sync.</p>
-    <p>Your phone's own backups, such as iCloud or Google backup, may include that database, depending on your device settings. Your sync key isn't restored from a backup onto another phone, so keep a copy of it somewhere safe.</p>
+    <p>Your phone's own backups, such as iCloud or Google backup, may include that database, depending on your device settings. Your sync key isn't restored from a backup onto another phone: on a new phone, sign in and enter your password, or use your recovery key.</p>
 
     <h2>Voice input</h2>
     <p>When you use the microphone, your phone turns speech into text on the device. Selv doesn't save the audio and doesn't send it anywhere. Selv asks for microphone access only when you first tap the microphone.</p>
@@ -36,24 +36,28 @@
 
     <h2>Purchases</h2>
     <p>Selv Lifetime is sold through the App Store or Google Play. Apple or Google handle the payment. Selv only learns whether you own Lifetime and never sees your payment details.</p>
+    <p>Lifetime can also come from a one-time code redeemed on a Selv sync server. The server then records that your account has Lifetime and when the code was used.</p>
 
     <h2>Optional sync</h2>
     <p>Sync is off until you turn it on. When you do, Selv creates a random key on your phone. Each note is encrypted with that key (AES-256-GCM) and padded to hide its length before it leaves the device. Notes you post from the <code>selv</code> command-line tool are encrypted the same way, on your computer.</p>
+    <p>You can sign in with Apple or Google. Selv asks them only for a stable account number, not your name or email. The server keeps a one-way hash of that number to find your account. Signing in alone doesn't open your notes: the password you choose does, on your phone. The password never leaves your phone; it encrypts your key before the key is stored on the server. Your devices prove who they are with post-quantum signatures (ML-DSA), so no reusable secret is sent.</p>
     <p>A Selv sync server stores only:</p>
     <ul>
-      <li>an account identifier derived from your key, which can't be turned back into the key</li>
-      <li>when the account was created</li>
+      <li>your account's public key and an identifier derived from it, which can't be turned back into your key</li>
+      <li>a one-way hash for each Apple or Google sign-in you link</li>
+      <li>your key, encrypted with your password, if you set one</li>
+      <li>when the account was created, and whether and when it got Lifetime with a code</li>
       <li>each note's random ID, its encrypted contents and when it was last uploaded</li>
       <li>a marker for each note you deleted, so your other devices delete it too</li>
     </ul>
-    <p>The server can't read your notes, your moods or which days they're for. It uses your IP address briefly, in memory, to limit how many accounts can be created, and doesn't save it. The company that hosts a server may keep standard connection logs.</p>
-    <p>Only you hold the key. If you lose it and your phone, nobody can recover your notes, including us.</p>
+    <p>The server can't read your notes, your moods or which days they're for, and it never sees your password. It uses your IP address briefly, in memory, to limit repeated attempts, and doesn't save it. The company that hosts a server may keep standard connection logs.</p>
+    <p>Only you can unlock your key, with your password or your recovery key. If you forget your password and lose your recovery key, nobody can recover your notes, including us.</p>
 
     <h2>Your choices</h2>
     <ul>
       <li><strong>Export:</strong> Profile → Export notes (JSON) saves all your notes to a file.</li>
       <li><strong>Delete:</strong> Profile → Delete all notes on this phone erases them from your phone.</li>
-      <li><strong>Delete from the server:</strong> Profile → Sync &amp; API → Delete everything on the server removes your account and every encrypted note on it.</li>
+      <li><strong>Delete from the server:</strong> Profile → Sync → Delete everything on the server removes your account, its sign-ins, your encrypted key and every encrypted note on it.</li>
       <li>Uninstalling Selv removes your notes from your phone.</li>
     </ul>
 
