@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Selv placeholder logo: a dusk sun settling on a calm horizon -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E1B3A"/><stop offset="0.62" stop-color="#4B3F72"/><stop offset="1" stop-color="#E8A87C"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE3C4"/><stop offset="1" stop-color="#F2A97E"/>
+    </linearGradient>
+    <clipPath id="above"><rect x="0" y="0" width="1024" height="640"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="512" cy="640" r="210" fill="url(#sun)" clip-path="url(#above)"/>
+  <rect x="232" y="660" width="560" height="22" rx="11" fill="#FFE3C4" opacity="0.85"/>
+  <rect x="332" y="720" width="360" height="18" rx="9" fill="#FFE3C4" opacity="0.5"/>
+  <rect x="422" y="772" width="180" height="14" rx="7" fill="#FFE3C4" opacity="0.3"/>
+</svg>
