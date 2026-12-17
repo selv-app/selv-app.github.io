@@ -1,19 +1,18 @@
-/* Selv landing page: the app's Dawn theme, in every color mode. Links, buttons and small text
-   use slightly deeper shades of Dawn's accent and grey so they stay readable (4.5:1). */
+/* Selv landing page: lavender mist palette. Links and buttons use deeper violet for 4.5:1 contrast. */
 
 :root {
   color-scheme: light;
-  --bg: #fbf6f1;
+  --bg: #faf8ff;
   --surface: #ffffff;
-  --text: #2b2440;
-  --muted: #6e6486;
-  --accent: #c9725a;
-  --link: #a4533d;
-  --button: #b35f48;
+  --text: #2d2640;
+  --muted: #736b8a;
+  --accent: #9f7aea;
+  --link: #805ad5;
+  --button: #805ad5;
   --on-button: #ffffff;
-  --good: #edb27f;
-  --line: rgb(43 36 64 / 0.08);
-  --glow: rgb(201 114 90 / 0.12);
+  --good: #d6bcfa;
+  --line: rgb(45 38 64 / 0.07);
+  --glow: rgb(159 122 234 / 0.08);
   --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -57,8 +56,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .site-header nav a:hover { color: var(--text); }
 
 /* Home: icon and name above the headline, centered over its width, left column. */
-.hero-head { display: grid; justify-items: center; margin-bottom: 0.25rem; }
-.hero-head .brand { margin-bottom: 1rem; }
+.hero-head { display: grid; justify-items: center; }
+.hero-head .brand { margin-bottom: 2.5rem; }
 .hero-head .brand img { width: clamp(3.25rem, 9vw, 4.25rem); height: auto; aspect-ratio: 1; }
 .hero-head h1 { justify-self: start; width: 100%; margin: 0 0 1.25rem; }
 .hero-intro .lead,
@@ -66,8 +65,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* Hero */
 
-.hero { display: grid; gap: 3rem; align-items: center; padding-block: 1.5rem 5rem; }
-@media (min-width: 52rem) { .hero { grid-template-columns: 1.05fr 1fr; padding-block: 3.5rem 7rem; } }
+.hero { display: grid; gap: 3rem; align-items: start; padding-block: 1.5rem 5rem; }
+@media (min-width: 52rem) { .hero { grid-template-columns: 1.05fr 1fr; padding-block: 2.5rem 7rem; } }
 
 h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
 h1 { font-size: var(--title-xl); line-height: 1.08; margin: 0 0 1.25rem; }
@@ -81,7 +80,7 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
 /* Example note */
 
 .demo { margin: 0; display: grid; gap: 0.75rem; max-width: 26rem; justify-self: center; width: 100%; }
-.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(201 114 90 / 0.07); }
+.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 7%, transparent); }
 .typed { margin: 0 0 1rem; font-size: 1rem; }
 .input-row { display: flex; align-items: center; justify-content: space-between; }
 .mic {
@@ -187,5 +186,5 @@ pre .comment { color: var(--muted); }
 .note.is-waiting .mood, .note.is-waiting li { opacity: 0; transform: translateY(4px); transition-duration: 0.25s; }
 .note li:nth-child(2) { transition-delay: 0.08s; }
 .note.is-waiting li { transition-delay: 0s; }
-.mood[data-mood="great"]::before { background: #d9774f; }
-.mood[data-mood="okay"]::before { background: #d9b7cf; }
+.mood[data-mood="great"]::before { background: #9f7aea; }
+.mood[data-mood="okay"]::before { background: #d6bcfa; }

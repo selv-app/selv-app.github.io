@@ -1,6 +1,8 @@
 # Selv website
 
-The landing page and privacy policy for Selv, the evening reflection app. Plain HTML and CSS, plus a small script (`demo.js`) that types out the example notes. No build step, no web fonts and no trackers. It uses a light lavender palette in every color mode.
+The landing page and privacy policy for Selv, the evening reflection app. Plain HTML and CSS, plus a small script (`demo.js`) that types out the example notes. No build step, no web fonts and no trackers. The default palette is lavender mist (`#faf8ff` background, violet accents).
+
+For local theme comparisons, open `theme-preview.html` with `python3 -m http.server`.
 
 | File | What |
 |---|---|

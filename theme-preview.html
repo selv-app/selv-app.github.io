@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selv — theme options</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      background: #1a1528;
+      color: #e8e4f2;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 1rem 1.25rem;
+      background: rgb(26 21 40 / 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    }
+    .toolbar h1 { margin: 0 0 0.35rem; font-size: 1.1rem; font-weight: 600; }
+    .toolbar p { margin: 0; color: #a89ec4; font-size: 0.9rem; max-width: 42rem; }
+    .toolbar a { color: #c4b5fd; }
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+    @media (min-width: 56rem) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 90rem) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+  <style>
+    /* Mini site shell — tokens come from each pane's data-theme */
+    .pane {
+      --serif: ui-serif, "New York", Georgia, serif;
+      --sans: system-ui, -apple-system, sans-serif;
+      --title-xl: clamp(1.35rem, 3.2vw, 1.85rem);
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 0.1);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .pane-label {
+      padding: 0.65rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgb(0 0 0 / 0.35);
+      color: #d4cce8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pane-label code { font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; font-size: 0.75rem; }
+    .pane-label a {
+      color: #c4b5fd;
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .pane-label a:hover { text-decoration: underline; }
+    .pane.is-selected { outline: 2px solid #a78bfa; outline-offset: 2px; }
+    .mini {
+      flex: 1;
+      padding: 1rem 1.1rem 1.25rem;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background: radial-gradient(28rem 14rem at 50% 0, var(--glow), transparent 72%) no-repeat, var(--bg);
+    }
+    .mini-nav { text-align: right; margin-bottom: 0.5rem; }
+    .mini-nav a { color: var(--muted); text-decoration: none; font-size: 0.8rem; }
+    .mini-hero { display: grid; gap: 1rem; align-items: start; }
+    @media (min-width: 22rem) {
+      .mini-hero { grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 0.4rem; color: var(--text); text-decoration: none; }
+    .brand img { width: 2.5rem; height: 2.5rem; border-radius: 22%; box-shadow: 0 6px 16px rgb(0 0 0 / 0.12); }
+    .brand span { font: 600 var(--title-xl)/1.08 var(--serif); letter-spacing: -0.01em; }
+    .head { display: grid; justify-items: center; }
+    .head .brand { margin-bottom: 1.1rem; }
+    .head h2 { margin: 0 0 0.65rem; justify-self: start; width: 100%; font: 600 var(--title-xl)/1.08 var(--serif); letter-spacing: -0.01em; }
+    .lead { color: var(--muted); margin: 0 0 0.75rem; font-size: 0.85rem; }
+    .soon {
+      display: inline-block; margin: 0; padding: 0.35rem 0.7rem; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); font-size: 0.75rem;
+    }
+    .card {
+      background: var(--surface); border-radius: 1rem; padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line); box-shadow: 0 6px 20px var(--shadow);
+      font-size: 0.78rem;
+    }
+    .card p { margin: 0 0 0.55rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .mic {
+      width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--muted);
+    }
+    .btn {
+      padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--button);
+      color: var(--on-button); font-weight: 600; font-size: 0.78rem;
+    }
+    .swatches { display: flex; gap: 4px; padding: 0 1rem 0.75rem; background: rgb(0 0 0 / 0.2); }
+    .swatches span { flex: 1; height: 6px; border-radius: 99px; }
+
+    .pane[data-theme="dawn"] {
+      --bg: #fbf6f1;
+      --surface: #ffffff;
+      --text: #2b2440;
+      --muted: #6e6486;
+      --accent: #c9725a;
+      --link: #a4533d;
+      --button: #b35f48;
+      --on-button: #ffffff;
+      --line: rgb(43 36 64 / 0.08);
+      --glow: rgb(201 114 90 / 0.12);
+      --shadow: rgb(201 114 90 / 0.07);
+    }
+    .pane[data-theme="royal"] {
+      --bg: #f3f0fc;
+      --surface: #ffffff;
+      --text: #1a1333;
+      --muted: #5a5178;
+      --accent: #7c3aed;
+      --link: #5b21b6;
+      --button: #6d28d9;
+      --on-button: #ffffff;
+      --line: rgb(26 19 51 / 0.09);
+      --glow: rgb(109 40 217 / 0.11);
+      --shadow: rgb(91 33 182 / 0.08);
+    }
+    .pane[data-theme="royal-deep"] {
+      --bg: #2c2152;
+      --surface: #3a2f66;
+      --text: #f5f1ff;
+      --muted: #c4b8e8;
+      --accent: #c4b5fd;
+      --link: #e9d5ff;
+      --button: #8b5cf6;
+      --on-button: #1a1333;
+      --line: rgb(255 255 255 / 0.1);
+      --glow: rgb(139 92 246 / 0.22);
+      --shadow: rgb(0 0 0 / 0.25);
+    }
+    .pane[data-theme="lavender"] {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --text: #2d2640;
+      --muted: #736b8a;
+      --accent: #9f7aea;
+      --link: #805ad5;
+      --button: #805ad5;
+      --on-button: #ffffff;
+      --line: rgb(45 38 64 / 0.07);
+      --glow: rgb(159 122 234 / 0.08);
+      --shadow: rgb(128 90 213 / 0.06);
+    }
+    .pane[data-theme="paper"] {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #252229;
+      --muted: #6b656e;
+      --accent: #8b5cf6;
+      --link: #6d28d9;
+      --button: #7c3aed;
+      --on-button: #ffffff;
+      --line: rgb(37 34 41 / 0.08);
+      --glow: rgb(124 58 237 / 0.05);
+      --shadow: rgb(0 0 0 / 0.05);
+    }
+    .pane[data-theme="dusk"] {
+      --bg: #eeeaf8;
+      --surface: #ffffff;
+      --text: #221a3c;
+      --muted: #635a7d;
+      --accent: #b45309;
+      --link: #92400e;
+      --button: #a16207;
+      --on-button: #ffffff;
+      --line: rgb(34 26 60 / 0.08);
+      --glow: rgb(124 58 237 / 0.09);
+      --shadow: rgb(34 26 60 / 0.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Selv website — theme options</h1>
+    <p>
+      Compare backgrounds and accents. Click a card to mark a favorite, or
+      <a href="index.html?theme=royal" id="open-live">open the live page with Royal purple</a>.
+      This preview file is local only (not deployed).
+    </p>
+  </div>
+
+  <div class="grid" id="grid">
+    <article class="pane" data-theme="dawn" data-name="Dawn (current)">
+      <div class="pane-label"><span>Dawn — current</span><code>#fbf6f1 peach wash</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#fbf6f1"></span><span style="background:#c9725a"></span><span style="background:#2b2440"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+
+    <article class="pane is-selected" data-theme="royal" data-name="Royal purple">
+      <div class="pane-label"><span>Royal purple</span><code>light violet page + vivid purple UI</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#f3f0fc"></span><span style="background:#6d28d9"></span><span style="background:#1a1333"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+
+    <article class="pane" data-theme="royal-deep" data-name="Royal purple (deep)">
+      <div class="pane-label"><span>Royal — deep</span><code>plum field, lavender accents</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#2c2152"></span><span style="background:#8b5cf6"></span><span style="background:#f5f1ff"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+
+    <article class="pane" data-theme="lavender" data-name="Lavender mist">
+      <div class="pane-label"><span>Lavender mist</span><code>cool white, soft violet accents</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#faf8ff"></span><span style="background:#805ad5"></span><span style="background:#2d2640"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+
+    <article class="pane" data-theme="paper" data-name="Warm paper">
+      <div class="pane-label"><span>Warm paper</span><code>neutral cream, minimal glow</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#faf9f7"></span><span style="background:#7c3aed"></span><span style="background:#252229"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+
+    <article class="pane" data-theme="dusk" data-name="Dusk plum">
+      <div class="pane-label"><span>Dusk plum</span><code>lilac bg, amber warmth on buttons</code></div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#eeeaf8"></span><span style="background:#a16207"></span><span style="background:#221a3c"></span>
+      </div>
+      <div class="mini"></div>
+    </article>
+  </div>
+
+  <template id="mini-html">
+    <div class="mini-nav"><a href="#">Privacy</a></div>
+    <div class="mini-hero">
+      <div>
+        <div class="head">
+          <a class="brand" href="#"><img src="icon.svg" alt="" width="40" height="40"><span>Selv</span></a>
+          <h2>A calm minute at the end of the day.</h2>
+        </div>
+        <p class="lead">Each evening, Selv asks once. Say or type how the day went.</p>
+        <p class="soon">Coming soon to iPhone and Android</p>
+      </div>
+      <div class="card">
+        <p>Finished my morning workout. Skipped lunch again.</p>
+        <div class="row">
+          <span class="mic" aria-hidden="true">○</span>
+          <span class="btn">I got this</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    const tpl = document.getElementById("mini-html");
+    const grid = document.getElementById("grid");
+    const openLive = document.getElementById("open-live");
+
+    document.querySelectorAll(".pane .mini").forEach((slot) => {
+      slot.appendChild(tpl.content.cloneNode(true));
+    });
+
+    grid.addEventListener("click", (e) => {
+      const pane = e.target.closest(".pane");
+      if (!pane) return;
+      document.querySelectorAll(".pane").forEach((p) => p.classList.remove("is-selected"));
+      pane.classList.add("is-selected");
+      const theme = pane.dataset.theme;
+      openLive.href = theme === "dawn" ? "index.html" : `index.html?theme=${encodeURIComponent(theme)}`;
+      openLive.textContent = `open the live page with ${pane.dataset.name}`;
+    });
+  </script>
+</body>
+</html>
