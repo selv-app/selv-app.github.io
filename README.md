@@ -27,6 +27,5 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Before publishing
 
-- Replace `support@example.com` in `index.html` and `privacy.html` with the real support address.
 - When the apps are live, replace "Coming soon to iPhone and Android" in `index.html` with links to the App Store and Google Play.
 - If you run a public sync server, name it in the "Optional sync" section of `privacy.html`.

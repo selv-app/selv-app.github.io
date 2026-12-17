@@ -1,18 +1,19 @@
-/* Selv landing page: a light lavender, minimal look in every color mode. */
+/* Selv landing page: the app's Dawn theme, in every color mode. Links, buttons and small text
+   use slightly deeper shades of Dawn's accent and grey so they stay readable (4.5:1). */
 
 :root {
   color-scheme: light;
-  --bg: #f5f2fb;
+  --bg: #fbf6f1;
   --surface: #ffffff;
-  --text: #2e2a40;
-  --muted: #6b6485;
-  --accent: #9a8bd0;
-  --link: #6a5aa8;
-  --button: #6a5aa8;
+  --text: #2b2440;
+  --muted: #6e6486;
+  --accent: #c9725a;
+  --link: #a4533d;
+  --button: #b35f48;
   --on-button: #ffffff;
-  --good: #f0c3a0;
-  --line: rgb(46 42 64 / 0.08);
-  --glow: rgb(154 139 208 / 0.14);
+  --good: #edb27f;
+  --line: rgb(43 36 64 / 0.08);
+  --glow: rgb(201 114 90 / 0.12);
   --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -68,7 +69,7 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
 /* Example note */
 
 .demo { margin: 0; display: grid; gap: 0.75rem; max-width: 26rem; justify-self: center; width: 100%; }
-.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(106 90 168 / 0.07); }
+.card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(201 114 90 / 0.07); }
 .typed { margin: 0 0 1rem; font-size: 1rem; }
 .input-row { display: flex; align-items: center; justify-content: space-between; }
 .mic {
@@ -140,6 +141,7 @@ pre {
   background: var(--surface); border: 1px solid var(--line); font: 0.95rem/1.7 var(--mono);
 }
 pre .prompt { color: var(--muted); user-select: none; }
+pre .comment { color: var(--muted); }
 
 /* Footer */
 
@@ -173,5 +175,5 @@ pre .prompt { color: var(--muted); user-select: none; }
 .note.is-waiting .mood, .note.is-waiting li { opacity: 0; transform: translateY(4px); transition-duration: 0.25s; }
 .note li:nth-child(2) { transition-delay: 0.08s; }
 .note.is-waiting li { transition-delay: 0s; }
-.mood[data-mood="great"]::before { background: #eba987; }
-.mood[data-mood="okay"]::before { background: #cbc1ea; }
+.mood[data-mood="great"]::before { background: #d9774f; }
+.mood[data-mood="okay"]::before { background: #d9b7cf; }

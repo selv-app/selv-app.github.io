@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selv — a calm minute at the end of the day</title>
   <meta name="description" content="Selv is an evening reflection app for iPhone and Android. One reminder, one note, typed or spoken, tidied into what went well, what didn't and what to improve.">
-  <meta name="theme-color" content="#f5f2fb">
+  <meta name="theme-color" content="#fbf6f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Selv — a calm minute at the end of the day">
   <meta property="og:description" content="One reminder, one note, typed or spoken, tidied into what went well, what didn't and what to improve.">
@@ -44,7 +44,7 @@
             <span class="mic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
             </span>
-            <span class="button" data-submit>I got this!</span>
+            <span class="button" data-submit>I got this</span>
           </div>
         </div>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -80,11 +80,11 @@
           </li>
           <li>
             <h3>Say it or type it</h3>
-            <p>Everything goes in one place, written or spoken. Tap <em>I got this!</em> when you're done.</p>
+            <p>Everything goes in one place, written or spoken. Tap <em>I got this</em> when you're done, and a soft hum says it's saved.</p>
           </li>
           <li>
             <h3>Tidied for you</h3>
-            <p>Selv turns it into bullets and puts the day on your calendar, colored by mood. Tomorrow it asks how the improvement went.</p>
+            <p>Selv turns it into bullets and puts a dot on your calendar. Tomorrow it asks how the improvement went.</p>
           </li>
         </ol>
       </div>
@@ -97,7 +97,7 @@
           <h2 id="lifetime">Free, with an optional Lifetime.</h2>
           <p class="price">Reflections, reminders and the calendar are free. <strong>Selv Lifetime is $99, once.</strong></p>
           <ul class="ticks">
-            <li>One minute of guided breathing after you're done, with sea, forest or monastery sounds</li>
+            <li>One minute of guided breathing after you're done, with sea, forest or monastery sounds, a gentle countdown and a soft hum at the end</li>
             <li>On this day: what you wrote a week, a month and a year ago</li>
           </ul>
           <p class="fine">No subscription. No ads.</p>
@@ -110,16 +110,16 @@
         <h2 id="private">Your notes stay yours.</h2>
         <div class="points">
           <div>
-            <h3>On your phone</h3>
-            <p>Notes live on your device. There's no account to make and nothing to sign in to.</p>
+            <h3>Stored by you</h3>
+            <p>Notes live on your phone, with no account to make. In the terminal they go in a local database encrypted with your password. Export or import them any time, or run your own Selv server on a Mac.</p>
           </div>
           <div>
             <h3>Voice stays local</h3>
             <p>Speech is turned into text on the device. Audio is never saved or uploaded.</p>
           </div>
           <div>
-            <h3>Encrypted sync</h3>
-            <p>Optional sync is end-to-end encrypted on your phone. Sign in with Apple or Google, and a password only you know unlocks your notes. The server sees ciphertext, nothing more.</p>
+            <h3>Or synced, post-quantum</h3>
+            <p>Optional sync encrypts every note on your device first. Your devices sign in with ML-DSA, the post-quantum signature standard (NIST FIPS 204), so no password or reusable secret is ever sent. A password only you know unlocks your notes on a new phone. The server sees ciphertext, nothing more.</p>
           </div>
           <div>
             <h3>No tracking</h3>
@@ -132,9 +132,10 @@
     <section class="block" aria-labelledby="terminal">
       <div class="wrap">
         <h2 id="terminal">Rather use a terminal?</h2>
-        <p>With sync on, post notes from the <code>selv</code> command or any script. They're encrypted before they leave your machine and show up in your calendar.</p>
-<pre><code><span class="prompt">$ </span>selv link selv1_…
-<span class="prompt">$ </span>selv post "Biked 25 km in under an hour. Skipped stretching."</code></pre>
+        <p>The <code>selv</code> command keeps your notes in an encrypted database on your computer, unlocked with your password. Add a server and they sync to your calendar too, signed in with post-quantum signatures.</p>
+<pre><code><span class="prompt">$ </span>selv init      <span class="comment"># choose a password; add a server to sync, or keep it local</span>
+<span class="prompt">$ </span>selv post "Biked 25 km in under an hour. Skipped stretching."
+<span class="prompt">$ </span>selv list --days 7</code></pre>
       </div>
     </section>
   </main>
@@ -144,8 +145,7 @@
       <p>© 2026 Nighthawk Apps. Not a substitute for professional care.</p>
       <nav aria-label="Footer">
         <a href="privacy.html">Privacy</a>
-        <!-- TODO before publishing: replace with the real support address. -->
-        <a href="mailto:support@example.com">Contact</a>
+        <a href="mailto:email@nighthawkapps.com">Contact</a>
       </nav>
     </div>
   </footer>
