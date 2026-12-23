@@ -20,27 +20,27 @@
 
   <main class="wrap doc">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 17, 2026</p>
+    <p class="updated">Last updated December 23, 2026</p>
 
-    <p class="summary">Selv keeps your notes on your phone. If you turn on sync, notes are encrypted on your device with a key only you hold, so the server can't read them. Selv has no ads, analytics or trackers.</p>
+    <p class="summary">Selv keeps your notes on your phone or tablet. If you turn on sync, notes are encrypted on your device with a key only you hold, so the server can't read them. Selv has no ads, analytics or trackers.</p>
 
     <h2>What stays on your device</h2>
-    <p>Your notes, moods and settings are stored in a database inside the app on your phone. Selv doesn't send them anywhere unless you turn on sync.</p>
-    <p>Your phone's own backups, such as iCloud or Google backup, may include that database, depending on your device settings. Your sync key isn't restored from a backup onto another phone: on a new phone, sign in and enter your password, or use your recovery key.</p>
+    <p>Your notes, moods and settings are stored in a database inside the app on your device. Selv doesn't send them anywhere unless you turn on sync.</p>
+    <p>Your device's own backups, such as iCloud or Google backup, may include that database, depending on its settings. Your sync key isn't restored from a backup onto another device: on a new device, sign in and enter your password, or use your recovery key.</p>
 
     <h2>Voice input</h2>
-    <p>When you use the microphone, your phone turns speech into text on the device. Selv doesn't save the audio and doesn't send it anywhere. Selv asks for microphone access only when you first tap the microphone.</p>
+    <p>When you use the microphone, speech is turned into text on the device itself. Selv doesn't save the audio and doesn't send it anywhere. Selv asks for microphone access only when you first tap the microphone.</p>
 
     <h2>Reminders</h2>
-    <p>Your evening reminder is scheduled on your phone; no server is involved. If you reply to the notification, the reply is saved on your phone like any other note.</p>
+    <p>Your evening reminder is scheduled on your device; no server is involved. If you reply to the notification, the reply is saved on your device like any other note.</p>
 
     <h2>Purchases</h2>
     <p>Selv Lifetime is sold through the App Store or Google Play. Apple or Google handle the payment. Selv only learns whether you own Lifetime and never sees your payment details.</p>
     <p>Lifetime can also come from a one-time code redeemed on a Selv sync server. The server then records that your account has Lifetime and when the code was used.</p>
 
     <h2>Optional sync</h2>
-    <p>Sync is off until you turn it on. When you do, Selv creates a random key on your phone. Each note is encrypted with that key (AES-256-GCM) and padded to hide its length before it leaves the device. Notes you post from the <code>selv</code> command-line tool are encrypted the same way, on your computer.</p>
-    <p>You can sign in with Apple or Google. Selv asks them only for a stable account number, not your name or email. The server keeps a one-way hash of that number to find your account. Signing in alone doesn't open your notes: the password you choose does, on your phone. The password never leaves your phone; it encrypts your key before the key is stored on the server. Your devices prove who they are with post-quantum signatures (ML-DSA), so no reusable secret is sent.</p>
+    <p>Sync is off until you turn it on. When you do, Selv creates a random key on your device. Each note is encrypted with that key (AES-256-GCM) and padded to hide its length before it leaves the device. Notes you post from the <code>selv</code> command-line tool are encrypted the same way, on your computer.</p>
+    <p>You can sign in with Apple or Google. Selv asks them only for a stable account number, not your name or email. The server keeps a one-way hash of that number to find your account. Signing in alone doesn't open your notes: the password you choose does, on your device. The password never leaves your device; it encrypts your key before the key is stored on the server. Your devices prove who they are with post-quantum signatures (ML-DSA), so no reusable secret is sent.</p>
     <p>A Selv sync server stores only:</p>
     <ul>
       <li>your account's public key and an identifier derived from it, which can't be turned back into your key</li>
@@ -56,9 +56,9 @@
     <h2>Your choices</h2>
     <ul>
       <li><strong>Export:</strong> Profile → Export notes (JSON) saves all your notes to a file.</li>
-      <li><strong>Delete:</strong> Profile → Delete all notes on this phone erases them from your phone.</li>
+      <li><strong>Delete:</strong> Profile → Delete all notes (the button names your device, such as “on this iPad”) erases them from that device.</li>
       <li><strong>Delete from the server:</strong> Profile → Sync → Delete everything on the server removes your account, its sign-ins, your encrypted key and every encrypted note on it.</li>
-      <li>Uninstalling Selv removes your notes from your phone.</li>
+      <li>Uninstalling Selv removes your notes from your device.</li>
     </ul>
 
     <h2>What Selv doesn't do</h2>
