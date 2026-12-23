@@ -154,6 +154,14 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
 .points h3 { font-size: 1.1rem; margin: 0 0 0.35rem; }
 .points p { margin: 0; color: var(--muted); }
 
+/* The Mac window on the left, a little past the text column where there's room for it. */
+.mac { display: grid; gap: 2rem; align-items: center; }
+.mac-window { display: block; width: 100%; height: auto; }
+.mac p { color: var(--muted); margin: 0 0 1rem; text-wrap: pretty; }
+.mac p:last-child { margin-bottom: 0; }
+@media (min-width: 52rem) { .mac { grid-template-columns: 1.7fr 1fr; gap: 3rem; } }
+@media (min-width: 80rem) { .mac-window { width: calc(100% + 5rem); margin-left: -5rem; } }
+
 .lifetime { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 46rem) { .lifetime { grid-template-columns: auto 1fr; gap: 4rem; } }
 .orb { width: 11rem; height: 11rem; justify-self: center; display: grid; place-items: center; }

@@ -10,7 +10,7 @@ For local theme comparisons, open `theme-preview.html` with `python3 -m http.ser
 | `privacy.html` | Privacy policy (use its URL for the App Store and Google Play listings) |
 | `styles.css` | Shared styles |
 | `scroll.js` | The sunset behind the hero and the phone that follows the steps; does nothing when the visitor prefers reduced motion |
-| `screens/` | App screens in the Dusk theme with sample notes (660 px wide WebP, from the 6.9" iPhone simulator) |
+| `screens/` | App screens in the Dusk theme with sample notes (660 px wide WebP, from the 6.9" iPhone simulator; `mac.webp` is the Mac window, 1800 px wide with a transparent edge) |
 | `icon.svg`, `apple-touch-icon.png` | Placeholder logo, copied from the app repo's `assets/brand` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
@@ -30,5 +30,5 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Before publishing
 
-- When the apps are live, replace "Coming soon to iPhone, iPad and Android" in `index.html` with links to the App Store and Google Play.
+- When the apps are live, replace "Coming soon to iPhone, iPad, Mac and Android" in `index.html` with links to the App Store and Google Play.
 - If you run a public sync server, name it in the "Optional sync" section of `privacy.html`.
