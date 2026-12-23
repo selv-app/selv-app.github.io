@@ -9,7 +9,8 @@ For local theme comparisons, open `theme-preview.html` with `python3 -m http.ser
 | `index.html` | Landing page |
 | `privacy.html` | Privacy policy (use its URL for the App Store and Google Play listings) |
 | `styles.css` | Shared styles |
-| `demo.js` | Types the hero example notes; skipped when the visitor prefers reduced motion |
+| `demo.js` | Types the example notes under the steps; skipped when the visitor prefers reduced motion |
+| `app-screenshot.png` | The app's "Your day" screen, shown in the hero (720 px wide, from the 6.9" App Store screenshot) |
 | `icon.svg`, `apple-touch-icon.png` | Placeholder logo, copied from the app repo's `assets/brand` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
@@ -29,5 +30,5 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Before publishing
 
-- When the apps are live, replace "Coming soon to iPhone and Android" in `index.html` with links to the App Store and Google Play.
+- When the apps are live, replace "Coming soon to iPhone, iPad and Android" in `index.html` with links to the App Store and Google Play.
 - If you run a public sync server, name it in the "Optional sync" section of `privacy.html`.

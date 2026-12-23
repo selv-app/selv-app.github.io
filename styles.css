@@ -77,9 +77,21 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
   border-radius: 999px; color: var(--muted); font-size: 0.95rem;
 }
 
+/* App screenshot */
+
+.phone {
+  justify-self: center; width: min(100%, 19rem); padding: 0.55rem; border-radius: 3rem;
+  background: var(--text); box-shadow: 0 24px 60px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 2.5rem; }
+
 /* Example note */
 
-.demo { margin: 0; display: grid; gap: 0.75rem; max-width: 26rem; justify-self: center; width: 100%; }
+.demo { margin: 3.5rem auto 0; display: grid; gap: 0.75rem; max-width: 26rem; }
+@media (min-width: 46rem) {
+  .demo { grid-template-columns: 1fr auto 1fr; gap: 1.25rem; align-items: center; max-width: none; }
+  .demo .arrow { transform: rotate(-90deg); }
+}
 .card { background: var(--surface); border-radius: 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 7%, transparent); }
 .typed { margin: 0 0 1rem; font-size: 1rem; }
 .input-row { display: flex; align-items: center; justify-content: space-between; }
@@ -99,8 +111,9 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem
 .mood::before { content: ""; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--good); }
 .section { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0.25rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
 .section svg { width: 1.05rem; height: 1.05rem; }
+.note-text { margin: 0; }
 .note ul { list-style: none; margin: 0; padding: 0; }
-.note li { position: relative; padding-left: 1.1rem; }
+.note li { position: relative; min-height: 1.6em; padding-left: 1.1rem; }
 .note li::before { content: ""; position: absolute; left: 0.15rem; top: 0.7em; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--accent); }
 
 /* Sections */
@@ -184,7 +197,7 @@ pre .comment { color: var(--muted); }
 .doc .updated { color: var(--muted); margin-top: -0.5rem; }
 .doc .summary { background: var(--surface); border-radius: 1rem; padding: 1.1rem 1.3rem; }
 
-/* Hero typing demo (demo.js) */
+/* Typing demo (demo.js) */
 
 .typed { min-height: 4.8em; }
 .demo.is-typing .typed::after {
@@ -194,9 +207,7 @@ pre .comment { color: var(--muted); }
 @keyframes caret { 50% { opacity: 0; } }
 .button { transition: transform 0.15s ease, filter 0.15s ease; }
 .button.is-pressed { transform: scale(0.94); filter: brightness(1.1); }
-.note .mood, .note li { transition: opacity 0.45s ease, transform 0.45s ease; }
-.note.is-waiting .mood, .note.is-waiting li { opacity: 0; transform: translateY(4px); transition-duration: 0.25s; }
-.note li:nth-child(2) { transition-delay: 0.08s; }
-.note.is-waiting li { transition-delay: 0s; }
+.note .mood, .note-text, .note li { transition: opacity 0.45s ease, transform 0.45s ease; }
+.note.is-waiting .mood, .note.is-waiting .note-text, .note.is-waiting li { opacity: 0; transform: translateY(4px); transition-duration: 0.25s; }
 .mood[data-mood="great"]::before { background: #9f7aea; }
 .mood[data-mood="okay"]::before { background: #d6bcfa; }
