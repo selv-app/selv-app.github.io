@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="themes.js"></script>
-  <script src="demo.js" defer></script>
+  <script src="scroll.js" defer></script>
 </head>
 <body>
   <header class="site-header site-header--nav-only">
@@ -23,6 +23,10 @@
   </header>
 
   <main>
+    <div class="sky">
+      <div class="sun" data-depth="0.8" aria-hidden="true"></div>
+      <svg class="hill hill-far" data-depth="0.14" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C180 40 330 40 520 96s330 70 520 4 300-70 400-40v160H0z"/></svg>
+      <svg class="hill hill-near" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c220-60 420-50 640 0s470 60 800-24v114H0z"/></svg>
     <section class="wrap hero">
       <div class="hero-intro">
         <div class="hero-head">
@@ -33,59 +37,62 @@
         <p class="soon">Coming soon to iPhone, iPad and Android</p>
       </div>
 
-      <div class="phone">
-        <img src="app-screenshot.png" width="720" height="1564" alt="Selv on iPhone: the day's note as it was written, five moods to choose from with Okay picked, and two lines for tomorrow: Bed by 11 and Call Mum.">
+      <div class="phone hero-phone" data-depth="-0.05">
+        <img src="screens/calendar.webp" width="660" height="1434" alt="Selv's calendar on iPhone, with a dot under each day that has a note and a button that asks: How was today?">
       </div>
     </section>
+    </div>
 
-    <section class="block" aria-labelledby="how">
-      <div class="wrap">
+    <section class="story" aria-labelledby="how">
+      <div class="stars" data-depth="0.25" aria-hidden="true"></div>
+      <div class="wrap story-head">
         <h2 id="how">One reminder. One note. That's it.</h2>
         <p>No forms and no streaks to keep. Just a few honest lines before bed.</p>
-        <ol class="steps">
-          <li>
-            <h3>A nudge at your time</h3>
-            <p>Pick the hour and the days. Reply straight from the notification if you don't feel like opening the app.</p>
+      </div>
+      <div class="wrap story-grid">
+        <ol class="story-steps">
+          <li data-step>
+            <div class="story-text">
+              <h3>A nudge at your time</h3>
+              <p>Pick the hour and the days. Reply straight from the notification if you don't feel like opening the app.</p>
+            </div>
+            <div class="phone"><img src="screens/remind.webp" width="660" height="1434" loading="lazy" alt="Choosing a reminder for 21:00 on every day of the week."></div>
           </li>
-          <li>
-            <h3>Say it or type it</h3>
-            <p>Everything goes in one note, kept just as you wrote it. Tap <em>I got this</em> when you're done, and a soft hum answers.</p>
+          <li data-step>
+            <div class="story-text">
+              <h3>Say it or type it</h3>
+              <p>Everything goes in one note, kept just as you wrote it. Tap <em>I got this</em> when you're done, and a soft hum answers.</p>
+            </div>
+            <div class="phone"><img src="screens/write.webp" width="660" height="1434" loading="lazy" alt="Writing a note: Finally finished the garden wall, and it's straight. Tired in a good way. Snapped at Tom over nothing."></div>
           </li>
-          <li>
-            <h3>A line for tomorrow</h3>
-            <p>Pick a mood and add something for tomorrow, if you like. The next evening, Selv asks how it went. Every day you write gets a dot on your calendar.</p>
+          <li data-step>
+            <div class="story-text">
+              <h3>A line for tomorrow</h3>
+              <p>Pick a mood and add something for tomorrow, if you like. The next evening, Selv asks how it went.</p>
+            </div>
+            <div class="phone"><img src="screens/review.webp" width="660" height="1434" loading="lazy" alt="The same note with the mood Good picked, and two lines for tomorrow: Say sorry to Tom, and Bed by 11."></div>
+          </li>
+          <li data-step>
+            <div class="story-text">
+              <h3>Your days, in your words</h3>
+              <p>Every day you write gets a dot on your calendar. Switch to the list to read back, newest first.</p>
+            </div>
+            <div class="phone"><img src="screens/past.webp" width="660" height="1434" loading="lazy" alt="A list of past notes, each with its date and a colored dot for the mood."></div>
           </li>
         </ol>
-
-        <figure class="demo" data-demo>
-          <figcaption class="visually-hidden">
-            Example. Typed in one go: “Finished my morning workout and replied to Lucy about the updated client rates. Skipped lunch again.”
-            Selv keeps it as written, as the note for Wednesday, December 16, with the mood good and a line for tomorrow: prep lunch tonight.
-          </figcaption>
-          <div class="card" aria-hidden="true">
-            <p class="typed"><span data-typed>Finished my morning workout and replied to Lucy about the updated client rates. Skipped lunch again.</span></p>
-            <div class="input-row">
-              <span class="mic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
-              </span>
-              <span class="button" data-submit>I got this</span>
-            </div>
+        <div class="stage" aria-hidden="true">
+          <div class="phone">
+            <img class="is-active" src="screens/remind.webp" width="660" height="1434" loading="lazy" alt="">
+            <img src="screens/write.webp" width="660" height="1434" loading="lazy" alt="">
+            <img src="screens/review.webp" width="660" height="1434" loading="lazy" alt="">
+            <img src="screens/past.webp" width="660" height="1434" loading="lazy" alt="">
           </div>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-          <div class="card note" aria-hidden="true" data-note>
-            <div class="note-head"><span class="day" data-day>Wed, Dec 16</span><span class="mood" data-mood="good">Good</span></div>
-            <p class="note-text" data-text>Finished my morning workout and replied to Lucy about the updated client rates. Skipped lunch again.</p>
-            <p class="section">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 11 10 5.5 19.5 4.5 19.5 14 14 19.5 5 19.5zM5 19.5l7.5-7.5"/></svg>
-              For tomorrow
-            </p>
-            <ul><li data-tomorrow>Prep lunch tonight</li></ul>
-          </div>
-        </figure>
+        </div>
       </div>
+      <svg class="hill hill-dawn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c260 50 520 50 760 10s460-50 680 0v50H0z"/></svg>
     </section>
 
-    <section class="block" aria-labelledby="lifetime">
+    <section class="block block--first" aria-labelledby="lifetime">
       <div class="wrap lifetime">
         <div class="orb" aria-hidden="true"></div>
         <div>
